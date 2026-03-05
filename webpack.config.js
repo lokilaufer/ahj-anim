@@ -4,6 +4,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 module.exports = (env, argv) => {
   const isProduction = argv.mode === 'production';
+  const isGitHubPages = process.env.GITHUB_ACTIONS === 'true';
 
   return {
     entry: './src/index.js',
@@ -11,7 +12,7 @@ module.exports = (env, argv) => {
       path: path.resolve(__dirname, 'dist'),
       filename: isProduction ? '[name].[contenthash].js' : '[name].js',
       clean: true,
-      publicPath: isProduction ? '/ahj-anim/' : '/',
+      publicPath: isGitHubPages ? '/ahj-anim/' : '/',
     },
     module: {
       rules: [
@@ -49,7 +50,8 @@ module.exports = (env, argv) => {
       new HtmlWebpackPlugin({
         template: './src/index.html',
         filename: 'index.html',
-        inject: 'body'
+        inject: 'body',
+        publicPath: isGitHubPages ? '/ahj-anim/' : '/'
       }),
       ...(isProduction ? [new MiniCssExtractPlugin({
         filename: '[name].[contenthash].css'

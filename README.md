@@ -1,6 +1,6 @@
 # Collapsible Widget
 
-[![Build and Deploy](https://github.com/lokilaufer/ahj-anim/actions/workflows/deploy.yml/badge.svg)](https://github.com/lokilaufer/ahj-anim/actions/workflows/deploy.yml)
+[![Build and Deploy](https://github.com/lokilaufer/ahj-anim/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/lokilaufer/ahj-anim/actions/workflows/deploy.yml)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://lokilaufer.github.io/ahj-anim)
 
 Виджет "collapsible"-контейнеров на чистом JavaScript, который может разворачиваться и сворачиваться.
@@ -18,18 +18,9 @@
 - 📦 Сборка через Webpack
 - 🚀 Автоматический деплой на GitHub Pages через GitHub Actions
 
-## Использование
+## Установка и запуск локально
 
-### HTML структура
-```html
-<div class="collapsible">
-    <button class="collapsible__trigger">
-        <span class="collapsible__title">Заголовок</span>
-        <img src="./images/arrow.svg" alt="arrow" class="collapsible__arrow">
-    </button>
-    <div class="collapsible__content">
-        <div class="collapsible__content-inner">
-            Ваш контент здесь
-        </div>
-    </div>
-</div>
+1. Клонируйте репозиторий:
+```bash
+git clone https://github.com/lokilaufer/ahj-anim.git
+cd ahj-anim
